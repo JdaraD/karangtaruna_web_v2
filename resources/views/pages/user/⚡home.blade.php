@@ -86,11 +86,14 @@ new class extends Component
             
             <!-- Wrapper Slider -->
             <div class="flex w-full h-full transition-transform duration-1000 ease-in-out" :style="`transform: translateX(-${currentIndex * 100}%)`">
-                @foreach($sliders as $index => $slider)
+                {{-- @foreach($sliders as $index => $slider)
                     <div class="w-full h-full shrink-0">
-                        <img src="{{ asset('storage/' . $slider->image) }}" alt="{{ $slider->name }}" class="w-full h-full object-cover">
+                        <img src="{{ asset('storage/' . $slider->image) }}" alt="{{ $slider->name }}" class="w-full h-full object-contain">
                     </div>
-                @endforeach
+                @endforeach --}}
+                    <div class="w-full h-full shrink-0">
+                        <img src="{{ asset('img/img222.jpg') }}" alt="Slider Image" class="w-full h-full object-contain">
+                    </div>
             </div>
 
             <!-- Tombol Navigasi / Dots -->
@@ -161,7 +164,7 @@ new class extends Component
     </section>
     {{-- Gallery Progress --}}
 
-        {{-- Gallery Karang taruna --}}
+    {{-- Gallery Karang taruna --}}
     <section class="flex flex-col items-center w-full h-full py-8 bg-gray-100">
 
         {{-- Judul --}}

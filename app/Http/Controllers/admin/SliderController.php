@@ -51,8 +51,8 @@ class SliderController extends Controller
             );
 
             $image->scaleDown(
-                width: 3360,
-                height: 1080,
+                width: 2800,
+                height: 900,
             );
 
             $encoded = $image->encodeUsingFormat(

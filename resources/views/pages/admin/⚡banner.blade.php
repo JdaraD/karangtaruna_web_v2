@@ -252,7 +252,7 @@ new class extends Component
 
                 $manager = ImageManager::usingDriver(Driver::class);
                 $image = $manager->decode(file_get_contents($this->image->getRealPath()));
-                $image->scaleDown(width: 3360, height: 1080);
+                $image->scaleDown(width: 2800, height: 900);
                 $encoded = $image->encodeUsingFormat(Format::WEBP, quality: 100);
 
                 $path = "uploads/slider/{$filename}";
@@ -703,7 +703,7 @@ new class extends Component
                                     @enderror
 
                                     <p class="mt-1 text-xs text-gray-500">
-                                        Format: JPG, JPEG, PNG, atau WEBP. Ukuran 1200x80. Maksimal 2 MB.
+                                        Format: JPG, JPEG, PNG, atau WEBP. Ukuran 2800x900. Maksimal 2 MB.
                                     </p>
                                 </div>
                         </div>
