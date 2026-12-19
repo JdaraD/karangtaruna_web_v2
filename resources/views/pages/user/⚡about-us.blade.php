@@ -130,7 +130,7 @@ new class extends Component
             @if (!$identity)
                 <div class="lg:h-80 lg:w-80 md:h-74 md:w-74 w-64 h-64 rounded-full bg-gray-100 animate-pulse"></div>
             @else
-                <img src="{{ asset('storage/' . $identity->image) }}" alt="" class="lg:h-84 lg:w-80 md:h-74 md:w-80 w-60 h-64 rounded-full">
+                <img src="{{ asset('storage/' . $identity->image) }}" alt="" class="w-full h-full object-contain">
             @endif
         </div>
         <div class="flex flex-col gap-4 px-4 py-4 h-100 lg:w-[49%] md:w-[49%] w-full bg-gray-200 shadow-md rounded-md">
