@@ -41,7 +41,7 @@ new class extends Component
     {{-- Website Navbar Fixed --}}
     <div class="fixed top-0 inset-x-0 z-50 w-full">
         {{-- Navbar Main Container --}}
-        <div id="mainNavbar" class="w-full transition-all duration-300 ease-in-out bg-[{{ $colorWeb ? $colorWeb->navbar_color : '#618764' }}] shadow-md">
+        <div id="mainNavbar" class="w-full transition-all duration-300 ease-in-out shadow-md" style="background-color: {{ $colorWeb?->warna_header ?? '#618764' }};">
             
             {{-- Top Header / Navbar --}}
             <div class="relative flex w-[90%] h-18 justify-between items-center px-4 md:px-8 mx-auto">

@@ -6,10 +6,11 @@ use App\Models\tentang;
 use App\Models\kontakAdmin;
 use App\Models\KontakBantuan;
 use App\Models\alamat;
+use App\Models\colorWeb;
 
 new class extends Component
 {
-    public $identity, $tentang, $admins, $bantuans, $alamat;
+    public $identity, $tentang, $admins, $bantuans, $alamat, $colorWeb;
 
     public function loadIdentity()
     {
@@ -36,6 +37,11 @@ new class extends Component
         $this->bantuans = KontakBantuan::all();
     }
 
+    public function loadColorWeb()
+    {
+        $this->colorWeb = colorWeb::latest()->first();
+    }
+
     public function mount()
     {
         $this->loadIdentity();
@@ -43,11 +49,12 @@ new class extends Component
         $this->loadAdmin();
         $this->loadBantuan();
         $this->loadAlamat();
+        $this->loadColorWeb();
     }
 };
 ?>
 
-<div class="relative select-none bottom-0 bg-black w-full">
+<div class="relative select-none bottom-0 w-full" style="background-color: {{ $colorWeb?->warna_footer ?? '#000000' }};">
     {{-- infomasi --}}
     <div class="flex justify-center items-center align-content-center w-full h-full p-2">
         <div class="grid grid-cols-3 h-full lg:gap-4 md:gap-4 gap-2 w-full">
