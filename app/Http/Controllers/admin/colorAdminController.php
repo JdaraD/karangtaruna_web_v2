@@ -37,17 +37,12 @@ class colorAdminController extends Controller
         ]);
 
         try {
-            // 2. Tambahkan query() agar linter editor mengenali method Eloquent
-            $colorAdmin = colorAdmin::query()->first();
-    
-            if ($colorAdmin) {
-                // Linter sekarang akan mengenali update()
-                $colorAdmin->update($validatedData);
-            } else {
-                // Jika belum ada, set is_active = true, lalu buat baru (create)
-                $validatedData['is_active'] = true;
-                colorAdmin::query()->create($validatedData);
-            }
+            $colorAdmin = colorAdmin::firstOrNew(['id' => 1]);
+            $colorAdmin->is_active = true;
+            $colorAdmin->warna_header = $request->warna_header;
+            $colorAdmin->warna_sidebar = $request->warna_sidebar;
+            $colorAdmin->warna_main = $request->warna_main;
+            $colorAdmin->save();
     
             return redirect()->route('admin.settings')->with('success', 'Data Berhasil Disimpan!');
         } catch (\Throwable $th) {

@@ -29,28 +29,23 @@ class colorWebController extends Controller
      */
     public function store(Request $request)
     {
-        // 1. Validasi input dari form
-        $validatedData = $request->validate([
+        $request->validate([
             'warna_header' => 'required|string',
             'warna_runningText' => 'required|string',
             'warna_footer' => 'required|string',
         ]);
 
         try {
-            // 2. Tambahkan query() agar linter editor mengenali method Eloquent
-            $colorWeb = colorWeb::query()->first();
-    
-            if ($colorWeb) {
-                // Linter sekarang akan mengenali update() karena berasal dari object builder
-                $colorWeb->update($validatedData);
-            } else {
-                $validatedData['is_active'] = true;
-                colorWeb::query()->create($validatedData);
-            }
-    
-            return redirect()->route('admin.settings')->with('success', 'Data Berhasil Disimpan!');
+            $colorWeb = colorWeb::firstOrNew(['id' => 1]);
+            $colorWeb->is_active = true;
+            $colorWeb->warna_header = $request->warna_header;
+            $colorWeb->warna_runningText = $request->warna_runningText;
+            $colorWeb->warna_footer = $request->warna_footer;
+            $colorWeb->save();
+
+            return redirect()->back()->with('success', 'Tema Frontend Berhasil Diupdate!');
         } catch (\Throwable $th) {
-            return redirect()->route('admin.settings')->with('gagal', 'Data Gagal Disimpan!' );
+            return redirect()->back()->with('gagal', 'Tema Frontend Gagal Diupdate!');
         }
     }
 

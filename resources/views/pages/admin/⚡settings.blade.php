@@ -74,28 +74,28 @@ new class extends Component
         <form action="{{ route('admin.colorWeb.store') }}" method="POST" class="flex flex-col gap-5 px-2">
             @csrf
             <div class="grid grid-cols-1 md:grid-cols-3 gap-4 w-full">
-                <!-- Input Color: Header Frontend -->
+                <!-- Warna Header -->
                 <div class="flex flex-col gap-1.5">
                     <label class="text-sm font-medium text-gray-700">Warna Header</label>
                     <div class="flex items-center gap-2 border border-gray-300 rounded-md p-1.5 focus-within:ring-2 focus-within:ring-[#00c853]">
-                        <input type="color" value="{{ $colorWebs->warna_header ?? '#ffffff' }}" class="h-8 w-12 cursor-pointer border-0 p-0 rounded-sm bg-transparent">
-                        <input type="text" name="warna_header" value="{{ $colorWebs->warna_header ?? '#ffffff' }}" class="w-full text-sm text-gray-700 focus:outline-none uppercase font-mono" placeholder="#HEXCODE">
+                        <input type="color" value="{{ $colorWebs->warna_header ?? '#ffffff' }}" oninput="this.nextElementSibling.value = this.value.toUpperCase()" class="h-8 w-12 cursor-pointer border-0 p-0 rounded-sm bg-transparent">
+                        <input type="text" name="warna_header" value="{{ $colorWebs->warna_header ?? '#ffffff' }}" oninput="this.previousElementSibling.value = this.value" class="w-full text-sm text-gray-700 focus:outline-none uppercase font-mono" placeholder="#HEXCODE">
                     </div>
                 </div>
-                <!-- Input Color: Running Text Frontend -->
+                <!-- Warna Running Text -->
                 <div class="flex flex-col gap-1.5">
                     <label class="text-sm font-medium text-gray-700">Warna Running Text</label>
                     <div class="flex items-center gap-2 border border-gray-300 rounded-md p-1.5 focus-within:ring-2 focus-within:ring-[#00c853]">
-                        <input type="color" value="{{ $colorWebs->warna_runningText ?? '#0f172a' }}" class="h-8 w-12 cursor-pointer border-0 p-0 rounded-sm bg-transparent">
-                        <input type="text" name="warna_runningText" value="{{ $colorWebs->warna_runningText ?? '#0f172a' }}" class="w-full text-sm text-gray-700 focus:outline-none uppercase font-mono" placeholder="#HEXCODE">
+                        <input type="color" value="{{ $colorWebs->warna_runningText ?? '#0f172a' }}" oninput="this.nextElementSibling.value = this.value.toUpperCase()" class="h-8 w-12 cursor-pointer border-0 p-0 rounded-sm bg-transparent">
+                        <input type="text" name="warna_runningText" value="{{ $colorWebs->warna_runningText ?? '#0f172a' }}" oninput="this.previousElementSibling.value = this.value" class="w-full text-sm text-gray-700 focus:outline-none uppercase font-mono" placeholder="#HEXCODE">
                     </div>
                 </div>
-                <!-- Input Color: Footer Frontend -->
+                <!-- Warna Footer -->
                 <div class="flex flex-col gap-1.5">
                     <label class="text-sm font-medium text-gray-700">Warna Footer</label>
                     <div class="flex items-center gap-2 border border-gray-300 rounded-md p-1.5 focus-within:ring-2 focus-within:ring-[#00c853]">
-                        <input type="color" value="{{ $colorWebs->warna_footer ?? '#1e293b' }}" class="h-8 w-12 cursor-pointer border-0 p-0 rounded-sm bg-transparent">
-                        <input type="text" name="warna_footer" value="{{ $colorWebs->warna_footer ?? '#1e293b' }}" class="w-full text-sm text-gray-700 focus:outline-none uppercase font-mono" placeholder="#HEXCODE">
+                        <input type="color" value="{{ $colorWebs->warna_footer ?? '#1e293b' }}" oninput="this.nextElementSibling.value = this.value.toUpperCase()" class="h-8 w-12 cursor-pointer border-0 p-0 rounded-sm bg-transparent">
+                        <input type="text" name="warna_footer" value="{{ $colorWebs->warna_footer ?? '#1e293b' }}" oninput="this.previousElementSibling.value = this.value" class="w-full text-sm text-gray-700 focus:outline-none uppercase font-mono" placeholder="#HEXCODE">
                     </div>
                 </div>
             </div>
@@ -115,28 +115,28 @@ new class extends Component
         <form action="{{ route('admin.colorAdmin.store') }}" method="POST" class="flex flex-col gap-5 px-2">
             @csrf
             <div class="grid grid-cols-1 md:grid-cols-3 gap-4 w-full">
-                <!-- Input Color: Header Backend -->
+                <!-- Warna Header -->
                 <div class="flex flex-col gap-1.5">
                     <label class="text-sm font-medium text-gray-700">Warna Header</label>
                     <div class="flex items-center gap-2 border border-gray-300 rounded-md p-1.5 focus-within:ring-2 focus-within:ring-[#00c853]">
-                        <input type="color" value="{{ $colorAdmins->warna_header ?? '#0b132b' }}" class="h-8 w-12 cursor-pointer border-0 p-0 rounded-sm bg-transparent">
-                        <input type="text" name="warna_header" value="{{ $colorAdmins->warna_header ?? '#0b132b' }}" class="w-full text-sm text-gray-700 focus:outline-none uppercase font-mono" placeholder="#HEXCODE">
+                        <input type="color" value="{{ $colorAdmins->warna_header ?? '#0b132b' }}" oninput="this.nextElementSibling.value = this.value.toUpperCase()" class="h-8 w-12 cursor-pointer border-0 p-0 rounded-sm bg-transparent">
+                        <input type="text" name="warna_header" value="{{ $colorAdmins->warna_header ?? '#0b132b' }}" oninput="this.previousElementSibling.value = this.value" class="w-full text-sm text-gray-700 focus:outline-none uppercase font-mono" placeholder="#HEXCODE">
                     </div>
                 </div>
-                <!-- Input Color: Sidebar Backend -->
+                <!-- Warna Sidebar -->
                 <div class="flex flex-col gap-1.5">
                     <label class="text-sm font-medium text-gray-700">Warna Sidebar</label>
                     <div class="flex items-center gap-2 border border-gray-300 rounded-md p-1.5 focus-within:ring-2 focus-within:ring-[#00c853]">
-                        <input type="color" value="{{ $colorAdmins->warna_sidebar ?? '#1c2541' }}" class="h-8 w-12 cursor-pointer border-0 p-0 rounded-sm bg-transparent">
-                        <input type="text" name="warna_sidebar" value="{{ $colorAdmins->warna_sidebar ?? '#1c2541' }}" class="w-full text-sm text-gray-700 focus:outline-none uppercase font-mono" placeholder="#HEXCODE">
+                        <input type="color" value="{{ $colorAdmins->warna_sidebar ?? '#1c2541' }}" oninput="this.nextElementSibling.value = this.value.toUpperCase()" class="h-8 w-12 cursor-pointer border-0 p-0 rounded-sm bg-transparent">
+                        <input type="text" name="warna_sidebar" value="{{ $colorAdmins->warna_sidebar ?? '#1c2541' }}" oninput="this.previousElementSibling.value = this.value" class="w-full text-sm text-gray-700 focus:outline-none uppercase font-mono" placeholder="#HEXCODE">
                     </div>
                 </div>
-                <!-- Input Color: Main Background Backend -->
+                <!-- Warna Main -->
                 <div class="flex flex-col gap-1.5">
                     <label class="text-sm font-medium text-gray-700">Warna Main (Area Utama)</label>
                     <div class="flex items-center gap-2 border border-gray-300 rounded-md p-1.5 focus-within:ring-2 focus-within:ring-[#00c853]">
-                        <input type="color" value="{{ $colorAdmins->warna_main ?? '#f8fafc' }}" class="h-8 w-12 cursor-pointer border-0 p-0 rounded-sm bg-transparent">
-                        <input type="text" name="warna_main" value="{{ $colorAdmins->warna_main ?? '#f8fafc' }}" class="w-full text-sm text-gray-700 focus:outline-none uppercase font-mono" placeholder="#HEXCODE">
+                        <input type="color" value="{{ $colorAdmins->warna_main ?? '#f8fafc' }}" oninput="this.nextElementSibling.value = this.value.toUpperCase()" class="h-8 w-12 cursor-pointer border-0 p-0 rounded-sm bg-transparent">
+                        <input type="text" name="warna_main" value="{{ $colorAdmins->warna_main ?? '#f8fafc' }}" oninput="this.previousElementSibling.value = this.value" class="w-full text-sm text-gray-700 focus:outline-none uppercase font-mono" placeholder="#HEXCODE">
                     </div>
                 </div>
             </div>
