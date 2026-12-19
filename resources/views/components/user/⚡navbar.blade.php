@@ -3,11 +3,13 @@
 use Livewire\Component;
 use App\Models\runningText;
 use App\Models\identity;
+use App\Models\colorWeb;
 
 new class extends Component
 {
     public $runningText;
     public $identity;
+    public $colorWeb;
 
     public function loadIdentity()
     {
@@ -21,10 +23,16 @@ new class extends Component
             ->get();
     }
 
+    public function loadColorWeb()
+    {
+        $this->colorWeb = colorWeb::latest()->first();
+    }
+
     public function mount()
     {
         $this->loadRunningText();
         $this->loadIdentity();
+        $this->loadColorWeb();
     }
 };
 ?>
@@ -33,7 +41,7 @@ new class extends Component
     {{-- Website Navbar Fixed --}}
     <div class="fixed top-0 inset-x-0 z-50 w-full">
         {{-- Navbar Main Container --}}
-        <div id="mainNavbar" class="w-full transition-all duration-300 ease-in-out bg-[#618764] shadow-md">
+        <div id="mainNavbar" class="w-full transition-all duration-300 ease-in-out bg-[{{ $colorWeb ? $colorWeb->navbar_color : '#618764' }}] shadow-md">
             
             {{-- Top Header / Navbar --}}
             <div class="relative flex w-[90%] h-18 justify-between items-center px-4 md:px-8 mx-auto">
