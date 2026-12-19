@@ -57,7 +57,7 @@ new class extends Component
 <div class="relative select-none bottom-0 w-full" style="background-color: {{ $colorWeb?->warna_footer ?? '#000000' }};">
     {{-- infomasi --}}
     <div class="flex justify-center items-center align-content-center w-full h-full p-2">
-        <div class="grid grid-cols-3 h-full lg:gap-4 md:gap-4 gap-2 w-full">
+        <div class="grid md:grid-cols-3 grid-cols-1 h-full lg:gap-4 md:gap-4 gap-4 w-full">
 
             <div class="col-span-1 flex flex-col gap-2 h-full">
                 @if (!$identity)
@@ -106,9 +106,9 @@ new class extends Component
                 
             </div>
 
-            <div class="col-span-1 h-full w-full" id="kontak">
+            <div class="flex flex-col col-span-1 h-full w-full">
 
-                <div class="flex h-[10%] justify-center items-center">
+                <div class="flex h-[10%] md:justify-center justify-start md:items-center items-start">
                     <p class="lg:text-sm md:text-sm text-xs font-[poppins] font-medium text-white normal-case">Kontak</p>
                 </div>
                 <div class="flex flex-col md:gap-2 gap-1 h-[90%] w-full">
@@ -151,9 +151,9 @@ new class extends Component
 
             </div>
 
-            <div class="col-span-1 h-full w-full">
+            <div class="flex flex-col col-span-1 h-full w-full gap-4">
 
-                <div class="flex h-[10%] justify-center items-center">
+                <div class="flex h-[10%] md:justify-center justify-start md:items-center items-start">
                     <p class="lg:text-sm md:text-sm text-xs font-[poppins] font-medium text-white normal-case">Bantuan</p>
                 </div>
 

@@ -73,7 +73,7 @@ new class extends Component
             <div class="flex w-full h-full transition-transform duration-1000 ease-in-out" :style="`transform: translateX(-${currentIndex * 100}%)`">
                 @foreach($sliders as $index => $slider)
                     <div class="w-full h-full shrink-0">
-                        <img src="{{ asset('storage/' . $slider->image) }}" alt="{{ $slider->name }}" class="w-full h-full object-cover">
+                        <img src="{{ asset('storage/' . $slider->image) }}" alt="{{ $slider->name }}" class="w-full h-full object-contain">
                     </div>
                 @endforeach
             </div>
