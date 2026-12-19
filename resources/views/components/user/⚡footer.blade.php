@@ -113,7 +113,7 @@ new class extends Component
                 </div>
                 <div class="flex flex-col md:gap-2 gap-1 h-[90%] w-full">
                     {{-- address --}}
-                    <div class="flex md:flex-row flex-col gap-1">
+                    <div class="flex flex-row gap-1">
                         @if (!$alamat)
                             <p class="lg:text-xs md:text-xs text-[10px] text-white">Alamat :</p>
                             <p class="lg:text-xs md:text-[10px] text-[8px] font-[poppins] font-medium text-white normal-case text-justify">Alamat Organisasi/Perusahaan</p>
