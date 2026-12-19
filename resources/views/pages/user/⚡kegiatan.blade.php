@@ -36,7 +36,6 @@ new class extends Component
 
 <section class="flex flex-col gap-6 w-full h-full justify-center items-center">
     <article class="flex flex-col gap-2 lg:w-[90%] md:w-[90%] w-[90%] h-full py-6 overflow-hidden">
-        <h1 class="font-[poppins] font-semibold lg:text-2xl md:text-lg text-base normal-case">Kegiatan</h1>
 
         <div class="flex flex-col justify-center items-center gap-2 w-full h-full">
             <p class="font-[poppins] font-semibold lg:text-2xl md:text-lg text-base text-black normal-case">Program Karang Taruna</p>
