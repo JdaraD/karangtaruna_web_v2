@@ -57,7 +57,7 @@ class identityController extends Controller
 
             $encode = $image->encodeUsingFormat(
                 Format::WEBP,
-                quality: 80
+                quality: 100
             );
 
             $path = "uploads/identity/{$filename}";

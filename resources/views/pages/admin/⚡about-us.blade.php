@@ -353,7 +353,7 @@ new class extends Component
                 $manager = ImageManager::usingDriver(Driver::class);
                 $image = $manager->decode(file_get_contents($this->image->getRealPath()));
                 $image->scaleDown(width: 160, height: 168);
-                $encoded = $image->encodeUsingFormat(Format::WEBP, quality: 80);
+                $encoded = $image->encodeUsingFormat(Format::WEBP, quality: 100);
 
                 $path = "uploads/identity/{$filename}";
                 Storage::disk('public')->put($path, (string) $encoded);
